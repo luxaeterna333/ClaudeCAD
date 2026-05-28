@@ -1,0 +1,16 @@
+node_modules/
+dist/
+build/
+bin/
+obj/
+.vs/
+.idea/
+.vscode/
+*.user
+*.suo
+*.db
+*.log
+packages/
+*.nupkg
+__pycache__/
+.env

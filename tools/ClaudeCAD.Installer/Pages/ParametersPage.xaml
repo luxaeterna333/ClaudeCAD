@@ -1,0 +1,125 @@
+<UserControl x:Class="ClaudeCAD.Installer.Pages.ParametersPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <Grid Margin="40,24,40,0">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="4"/>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="20"/>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="6"/>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="20"/>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="6"/>
+      <RowDefinition Height="*"/>
+    </Grid.RowDefinitions>
+
+    <!-- Header -->
+    <TextBlock Grid.Row="0" Text="Параметры установки"
+               FontFamily="{StaticResource F.Sans}" FontSize="18" FontWeight="SemiBold"
+               Foreground="{StaticResource B.Fg}"/>
+    <TextBlock Grid.Row="2" Text="Можно изменить позже в настройках."
+               FontFamily="{StaticResource F.Sans}" FontSize="12"
+               Foreground="{StaticResource B.FgDim}"/>
+
+    <!-- Install folder -->
+    <TextBlock Grid.Row="4" Text="ПАПКА УСТАНОВКИ"
+               FontFamily="{StaticResource F.Mono}" FontSize="10"
+               Foreground="{StaticResource B.FgFaint}" Margin="0,0,0,0"/>
+
+    <Grid Grid.Row="6">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*"/>
+        <ColumnDefinition Width="10"/>
+        <ColumnDefinition Width="Auto"/>
+      </Grid.ColumnDefinitions>
+      <Border Grid.Column="0"
+              Background="{StaticResource B.Panel}"
+              BorderBrush="{StaticResource B.Border}"
+              BorderThickness="1" CornerRadius="6">
+        <TextBox x:Name="FolderBox"
+                 Background="Transparent" BorderThickness="0"
+                 Foreground="{StaticResource B.Fg}"
+                 FontFamily="{StaticResource F.Mono}" FontSize="12"
+                 Padding="12,9" CaretBrush="{StaticResource B.Accent}"
+                 SelectionBrush="{StaticResource B.Accent}"
+                 VerticalContentAlignment="Center"
+                 TextChanged="FolderBox_TextChanged"/>
+      </Border>
+      <Button Grid.Column="2" Content="Выбрать..."
+              Style="{StaticResource Btn.Secondary}"
+              Padding="14,9" Click="BrowseBtn_Click"/>
+    </Grid>
+
+    <!-- AutoCAD versions -->
+    <TextBlock Grid.Row="8" Text="УСТАНОВИТЬ ДЛЯ"
+               FontFamily="{StaticResource F.Mono}" FontSize="10"
+               Foreground="{StaticResource B.FgFaint}"/>
+
+    <!-- Shown when no AutoCAD detected -->
+    <Border x:Name="NoAcadHint" Grid.Row="10"
+            Background="#FF1E1E1E" BorderBrush="#FF2D2D2D" BorderThickness="1"
+            CornerRadius="8" Padding="14,12" Margin="0,4,0,0"
+            Visibility="Collapsed">
+      <TextBlock Text="AutoCAD не обнаружен. Расширение будет установлено в папку выше — AutoCAD подхватит его при следующем запуске."
+                 FontFamily="{StaticResource F.Sans}" FontSize="12"
+                 Foreground="{StaticResource B.FgDim}" TextWrapping="Wrap" LineHeight="18"/>
+    </Border>
+
+    <ItemsControl Grid.Row="10" x:Name="VersionList" Margin="0,4,0,0">
+      <ItemsControl.ItemTemplate>
+        <DataTemplate>
+          <Border x:Name="VersionRow"
+                  Background="{Binding RowBackground}"
+                  BorderBrush="{Binding RowBorder}"
+                  BorderThickness="1" CornerRadius="8"
+                  Margin="0,0,0,6" Padding="14,12"
+                  Cursor="{Binding RowCursor}"
+                  MouseLeftButtonDown="VersionRow_Click">
+            <Grid>
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="22"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+              </Grid.ColumnDefinitions>
+
+              <!-- Checkbox -->
+              <Border Grid.Column="0" Width="16" Height="16" CornerRadius="3"
+                      BorderThickness="1.5"
+                      BorderBrush="{Binding CheckBorder}"
+                      Background="{Binding CheckBg}"
+                      VerticalAlignment="Center">
+                <Path Data="M3,8 L6,11 L13,4"
+                      Stroke="{StaticResource B.Accent}"
+                      StrokeThickness="1.8"
+                      StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                      Visibility="{Binding CheckVis}"/>
+              </Border>
+
+              <!-- Version info -->
+              <StackPanel Grid.Column="1" Margin="10,0,0,0">
+                <TextBlock Text="{Binding Year}"
+                           FontFamily="{StaticResource F.Sans}"
+                           FontSize="14" FontWeight="Medium"
+                           Foreground="{Binding YearColor}"/>
+                <TextBlock Text="{Binding PathText}"
+                           FontFamily="{StaticResource F.Sans}"
+                           FontSize="11" Foreground="{StaticResource B.FgFaint}"
+                           Margin="0,2,0,0"/>
+              </StackPanel>
+
+              <!-- Unavailable tag -->
+              <TextBlock Grid.Column="2" Text="недоступно"
+                         FontFamily="{StaticResource F.Mono}" FontSize="11"
+                         Foreground="{StaticResource B.FgFaint}"
+                         VerticalAlignment="Center"
+                         Visibility="{Binding UnavailVis}"/>
+            </Grid>
+          </Border>
+        </DataTemplate>
+      </ItemsControl.ItemTemplate>
+    </ItemsControl>
+  </Grid>
+</UserControl>

@@ -1,0 +1,141 @@
+<UserControl x:Class="ClaudeCAD.Installer.Pages.LicensePage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <Grid Margin="40,24,40,0">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="6"/>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="12"/>
+      <RowDefinition Height="*"/>
+      <RowDefinition Height="14"/>
+      <RowDefinition Height="Auto"/>
+    </Grid.RowDefinitions>
+
+    <!-- Header -->
+    <TextBlock Grid.Row="0" Text="Лицензионное соглашение"
+               FontFamily="{StaticResource F.Sans}" FontSize="18" FontWeight="SemiBold"
+               Foreground="{StaticResource B.Fg}"/>
+
+    <!-- Subtitle -->
+    <StackPanel Grid.Row="2" Orientation="Horizontal">
+      <TextBlock Text="Прокрутите до конца, чтобы продолжить. Полный текст также в файле"
+                 FontFamily="{StaticResource F.Sans}" FontSize="12"
+                 Foreground="{StaticResource B.FgDim}" VerticalAlignment="Center"
+                 Margin="0,0,6,0"/>
+      <Border Background="{StaticResource B.Panel}" CornerRadius="4"
+              Padding="6,2" VerticalAlignment="Center" Margin="0,0,6,0">
+        <TextBlock Text="LICENSE.md" FontFamily="{StaticResource F.Mono}" FontSize="11"
+                   Foreground="{StaticResource B.FgDim}"/>
+      </Border>
+      <TextBlock Text="." FontFamily="{StaticResource F.Sans}" FontSize="12"
+                 Foreground="{StaticResource B.FgDim}" VerticalAlignment="Center"/>
+    </StackPanel>
+
+    <!-- License text -->
+    <Border Grid.Row="4"
+            Background="{StaticResource B.Panel}"
+            BorderBrush="{StaticResource B.Border}"
+            BorderThickness="1" CornerRadius="8">
+      <ScrollViewer x:Name="LicenseScroll"
+                    Style="{StaticResource ThinScrollViewer}"
+                    VerticalScrollBarVisibility="Auto"
+                    ScrollChanged="LicenseScroll_ScrollChanged"
+                    Padding="18,14,6,14">
+        <StackPanel>
+          <TextBlock FontFamily="{StaticResource F.Sans}" FontSize="13"
+                     Foreground="{StaticResource B.Fg}" TextWrapping="Wrap"
+                     LineHeight="21">
+            <Bold>1. Предмет соглашения</Bold>
+          </TextBlock>
+          <TextBlock Text="&#x0a;ClaudeCAD — расширение для AutoCAD, предоставляющее ИИ-функции на базе моделей Anthropic Claude. Установка означает согласие с настоящими условиями и Политикой использования Anthropic.&#x0a;"
+                     FontFamily="{StaticResource F.Sans}" FontSize="13"
+                     Foreground="{StaticResource B.FgDim}" TextWrapping="Wrap" LineHeight="21"/>
+
+          <TextBlock FontFamily="{StaticResource F.Sans}" FontSize="13"
+                     Foreground="{StaticResource B.Fg}" TextWrapping="Wrap">
+            <Bold>2. Лицензия</Bold>
+          </TextBlock>
+          <TextBlock Text="&#x0a;Вам предоставляется неисключительная, отзывная лицензия на использование ClaudeCAD в составе ваших копий AutoCAD. Запрещается распространение, реверс-инжиниринг или использование расширения для обучения сторонних моделей.&#x0a;"
+                     FontFamily="{StaticResource F.Sans}" FontSize="13"
+                     Foreground="{StaticResource B.FgDim}" TextWrapping="Wrap" LineHeight="21"/>
+
+          <TextBlock FontFamily="{StaticResource F.Sans}" FontSize="13"
+                     Foreground="{StaticResource B.Fg}" TextWrapping="Wrap">
+            <Bold>3. Данные и приватность</Bold>
+          </TextBlock>
+          <TextBlock Text="&#x0a;Содержимое чертежа отправляется в Anthropic только в объёме, явно выбранном в разделе «Контекст» настроек. Полный .dwg-файл никогда не покидает ваш компьютер. См. раздел «Приватность» в настройках для подробностей.&#x0a;"
+                     FontFamily="{StaticResource F.Sans}" FontSize="13"
+                     Foreground="{StaticResource B.FgDim}" TextWrapping="Wrap" LineHeight="21"/>
+
+          <TextBlock FontFamily="{StaticResource F.Sans}" FontSize="13"
+                     Foreground="{StaticResource B.Fg}" TextWrapping="Wrap">
+            <Bold>4. Ответственность</Bold>
+          </TextBlock>
+          <TextBlock Text="&#x0a;ПО предоставляется «как есть». Автор не несёт ответственности за повреждение чертежей или потерю данных. Рекомендуем сохранять резервные копии перед выполнением AI-операций.&#x0a;"
+                     FontFamily="{StaticResource F.Sans}" FontSize="13"
+                     Foreground="{StaticResource B.FgDim}" TextWrapping="Wrap" LineHeight="21"/>
+
+          <TextBlock FontFamily="{StaticResource F.Sans}" FontSize="13"
+                     Foreground="{StaticResource B.Fg}" TextWrapping="Wrap">
+            <Bold>5. Обновления и поддержка</Bold>
+          </TextBlock>
+          <TextBlock Text="&#x0a;Лицензия действует для версии ClaudeCAD, указанной в установщике. Обновления предоставляются по усмотрению разработчика. Техническая поддержка доступна через официальные каналы.&#x0a;"
+                     FontFamily="{StaticResource F.Sans}" FontSize="13"
+                     Foreground="{StaticResource B.FgDim}" TextWrapping="Wrap" LineHeight="21"/>
+        </StackPanel>
+      </ScrollViewer>
+    </Border>
+
+    <!-- Accept checkbox -->
+    <StackPanel Grid.Row="6" Orientation="Horizontal"
+                HorizontalAlignment="Right">
+      <CheckBox x:Name="AcceptCheck"
+                IsEnabled="False"
+                Checked="AcceptCheck_Changed"
+                Unchecked="AcceptCheck_Changed"
+                VerticalAlignment="Center">
+        <CheckBox.Style>
+          <Style TargetType="CheckBox">
+            <Setter Property="Template">
+              <Setter.Value>
+                <ControlTemplate TargetType="CheckBox">
+                  <Border x:Name="Box" Width="16" Height="16"
+                          CornerRadius="3"
+                          BorderThickness="1.5"
+                          BorderBrush="#FF4A4A4A"
+                          Background="Transparent">
+                    <Path x:Name="Check"
+                          Data="M3,8 L6,11 L13,4"
+                          Stroke="{StaticResource B.Accent}"
+                          StrokeThickness="1.8"
+                          StrokeStartLineCap="Round"
+                          StrokeEndLineCap="Round"
+                          StrokeLineJoin="Round"
+                          Visibility="Collapsed"/>
+                  </Border>
+                  <ControlTemplate.Triggers>
+                    <Trigger Property="IsChecked" Value="True">
+                      <Setter TargetName="Box" Property="Background" Value="#FF3D2218"/>
+                      <Setter TargetName="Box" Property="BorderBrush" Value="{StaticResource B.Accent}"/>
+                      <Setter TargetName="Check" Property="Visibility" Value="Visible"/>
+                    </Trigger>
+                    <Trigger Property="IsEnabled" Value="False">
+                      <Setter TargetName="Box" Property="Opacity" Value="0.5"/>
+                    </Trigger>
+                  </ControlTemplate.Triggers>
+                </ControlTemplate>
+              </Setter.Value>
+            </Setter>
+          </Style>
+        </CheckBox.Style>
+      </CheckBox>
+      <TextBlock x:Name="AcceptLabel"
+                 Text="Принимаю условия"
+                 FontFamily="{StaticResource F.Sans}" FontSize="13"
+                 Foreground="{StaticResource B.FgDim}"
+                 VerticalAlignment="Center" Cursor="Hand"
+                 MouseLeftButtonDown="AcceptLabel_Click"/>
+    </StackPanel>
+  </Grid>
+</UserControl>

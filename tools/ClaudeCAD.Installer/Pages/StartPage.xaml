@@ -1,0 +1,75 @@
+<UserControl x:Class="ClaudeCAD.Installer.Pages.StartPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <Grid Background="Transparent">
+    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+
+      <!-- ClaudeCAD icon -->
+      <Border Width="90" Height="90" CornerRadius="20" HorizontalAlignment="Center"
+              Margin="0,0,0,24">
+        <Border.Background>
+          <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#FFD97757" Offset="0"/>
+            <GradientStop Color="#FFB85A3A" Offset="1"/>
+          </LinearGradientBrush>
+        </Border.Background>
+        <!-- Star / spark icon -->
+        <Path Fill="White" HorizontalAlignment="Center" VerticalAlignment="Center"
+              Data="M45,15 L49,35 L65,32 L52,44 L60,60 L45,50 L30,60 L38,44 L25,32 L41,35 Z
+                    M45,25 L47,36 L55,35 L48,41 L52,51 L45,46 L38,51 L42,41 L35,35 L43,36 Z"/>
+      </Border>
+
+      <!-- Title -->
+      <TextBlock Text="Установка ClaudeCAD"
+                 FontFamily="{StaticResource F.Sans}"
+                 FontSize="28" FontWeight="Bold"
+                 Foreground="{StaticResource B.Fg}"
+                 HorizontalAlignment="Center"
+                 Margin="0,0,0,8"/>
+
+      <!-- Version badge -->
+      <TextBlock x:Name="VersionLabel"
+                 FontFamily="{StaticResource F.Mono}"
+                 FontSize="12"
+                 Foreground="{StaticResource B.FgDim}"
+                 HorizontalAlignment="Center"
+                 Margin="0,0,0,22"/>
+
+      <!-- Description -->
+      <TextBlock Text="Расширение добавит в AutoCAD ИИ-ассистента: чат с диффами,&#x0a;командную палитру ⌘K, генератор AutoLISP и инструменты&#x0a;очистки чертежа."
+                 FontFamily="{StaticResource F.Sans}"
+                 FontSize="13"
+                 Foreground="{StaticResource B.FgDim}"
+                 TextAlignment="Center"
+                 LineHeight="20"
+                 HorizontalAlignment="Center"
+                 Margin="0,0,0,28"/>
+
+      <!-- Detected AutoCAD badge -->
+      <Border x:Name="DetectedBadge"
+              Background="#FF1A2A1A" BorderBrush="#FF2A3D2A" BorderThickness="1"
+              CornerRadius="8" Padding="20,12" HorizontalAlignment="Center">
+        <StackPanel Orientation="Horizontal">
+          <Ellipse Width="8" Height="8" Fill="#FF52A361" VerticalAlignment="Center"/>
+          <TextBlock x:Name="DetectedText"
+                     FontFamily="{StaticResource F.Sans}" FontSize="13"
+                     Foreground="{StaticResource B.Fg}" VerticalAlignment="Center"/>
+        </StackPanel>
+      </Border>
+
+      <!-- No AutoCAD message (shown when none found) -->
+      <Border x:Name="NoAcadBadge"
+              Background="#FF2A1A1A" BorderBrush="#FF3D2A2A" BorderThickness="1"
+              CornerRadius="8" Padding="20,12" HorizontalAlignment="Center"
+              Visibility="Collapsed">
+        <StackPanel Orientation="Horizontal">
+          <Ellipse Width="8" Height="8" Fill="#FFD97757" VerticalAlignment="Center"/>
+          <TextBlock Text="AutoCAD не обнаружен. Установка продолжится вручную."
+                     FontFamily="{StaticResource F.Sans}" FontSize="13"
+                     Foreground="{StaticResource B.FgDim}" VerticalAlignment="Center"/>
+        </StackPanel>
+      </Border>
+
+    </StackPanel>
+  </Grid>
+</UserControl>

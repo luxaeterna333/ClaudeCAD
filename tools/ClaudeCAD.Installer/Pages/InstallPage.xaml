@@ -1,0 +1,109 @@
+<UserControl x:Class="ClaudeCAD.Installer.Pages.InstallPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <Grid Margin="40,24,40,12">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="4"/>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="18"/>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="4"/>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="10"/>
+      <RowDefinition Height="*"/>
+      <RowDefinition Height="12"/>
+      <RowDefinition Height="Auto"/>
+    </Grid.RowDefinitions>
+
+    <!-- Header -->
+    <TextBlock Grid.Row="0" Text="Установка"
+               FontFamily="{StaticResource F.Sans}" FontSize="18" FontWeight="SemiBold"
+               Foreground="{StaticResource B.Fg}"/>
+    <TextBlock Grid.Row="2" x:Name="SubLabel"
+               FontFamily="{StaticResource F.Sans}" FontSize="12"
+               Foreground="{StaticResource B.FgDim}"/>
+
+    <!-- Current step label + percent -->
+    <Grid Grid.Row="4">
+      <TextBlock x:Name="CurrentStepLabel"
+                 FontFamily="{StaticResource F.Sans}" FontSize="13" FontWeight="Medium"
+                 Foreground="{StaticResource B.Accent}"
+                 HorizontalAlignment="Left"/>
+      <TextBlock x:Name="PercentLabel"
+                 FontFamily="{StaticResource F.Mono}" FontSize="13"
+                 Foreground="{StaticResource B.Accent}"
+                 HorizontalAlignment="Right"/>
+    </Grid>
+
+    <!-- Progress bar -->
+    <Border Grid.Row="6" Height="5" CornerRadius="3"
+            Background="{StaticResource B.Panel}">
+      <Border x:Name="ProgressFill"
+              HorizontalAlignment="Left" CornerRadius="3"
+              Height="5" Width="0">
+        <Border.Background>
+          <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+            <GradientStop Color="#FFD97757" Offset="0"/>
+            <GradientStop Color="#FFE8875E" Offset="1"/>
+          </LinearGradientBrush>
+        </Border.Background>
+      </Border>
+    </Border>
+
+    <!-- Step log -->
+    <Border Grid.Row="8"
+            Background="{StaticResource B.Panel}"
+            BorderBrush="{StaticResource B.Border}"
+            BorderThickness="1" CornerRadius="8"
+            Padding="16,12">
+      <ItemsControl x:Name="StepLog">
+        <ItemsControl.ItemTemplate>
+          <DataTemplate>
+            <Grid Margin="0,0,0,6">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="20"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+              </Grid.ColumnDefinitions>
+
+              <!-- Status icon -->
+              <TextBlock Grid.Column="0"
+                         Text="{Binding Icon}"
+                         FontFamily="{StaticResource F.Mono}" FontSize="12"
+                         Foreground="{Binding IconColor}"
+                         VerticalAlignment="Center"/>
+
+              <!-- Label -->
+              <TextBlock Grid.Column="1"
+                         Text="{Binding Label}"
+                         FontFamily="{StaticResource F.Mono}" FontSize="12"
+                         Foreground="{Binding LabelColor}"
+                         VerticalAlignment="Center"/>
+
+              <!-- Status tag -->
+              <TextBlock Grid.Column="2"
+                         Text="{Binding Tag}"
+                         FontFamily="{StaticResource F.Mono}" FontSize="11"
+                         Foreground="{Binding TagColor}"
+                         VerticalAlignment="Center"/>
+            </Grid>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+    </Border>
+
+    <!-- Timer -->
+    <StackPanel Grid.Row="10" Orientation="Horizontal">
+      <TextBlock x:Name="ElapsedLabel"
+                 FontFamily="{StaticResource F.Mono}" FontSize="11"
+                 Foreground="{StaticResource B.FgFaint}"/>
+      <TextBlock Text=" · "
+                 FontFamily="{StaticResource F.Mono}" FontSize="11"
+                 Foreground="{StaticResource B.FgFaint}"/>
+      <TextBlock x:Name="RemainingLabel"
+                 FontFamily="{StaticResource F.Mono}" FontSize="11"
+                 Foreground="{StaticResource B.FgFaint}"/>
+    </StackPanel>
+  </Grid>
+</UserControl>
